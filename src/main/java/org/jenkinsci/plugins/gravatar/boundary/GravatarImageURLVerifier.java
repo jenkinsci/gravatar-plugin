@@ -26,7 +26,6 @@ package org.jenkinsci.plugins.gravatar.boundary;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.google.common.annotations.VisibleForTesting;
-import de.bripkens.gravatar.Gravatar;
 import hudson.ProxyConfiguration;
 import java.io.IOException;
 import java.net.HttpURLConnection;
@@ -38,6 +37,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.logging.Logger;
 import org.jenkinsci.plugins.gravatar.factory.GravatarFactory;
+import org.jenkinsci.plugins.gravatar.model.Gravatar;
 
 /**
  * Class that verifies that a Gravatar exists for an email.
