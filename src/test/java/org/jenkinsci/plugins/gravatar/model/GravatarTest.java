@@ -52,7 +52,8 @@ class GravatarTest {
     }
 
     @Test
-    void rejectsNonPositiveSizes() {
+    void rejectsOutOfRangeSizes() {
         assertThrows(IllegalArgumentException.class, () -> new Gravatar().setSize(0));
+        assertThrows(IllegalArgumentException.class, () -> new Gravatar().setSize(Gravatar.MAX_SIZE + 1));
     }
 }

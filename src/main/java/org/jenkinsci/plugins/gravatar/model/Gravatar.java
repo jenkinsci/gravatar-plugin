@@ -5,12 +5,15 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.Locale;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.NoExternalUse;
 
 /**
  * Builds Gravatar image URLs.
  *
  * @see <a href="https://docs.gravatar.com/api/avatars/images/">Gravatar image requests</a>
  */
+@Restricted(NoExternalUse.class)
 public class Gravatar {
 
     public static final String HTTP_URL = "http://www.gravatar.com/avatar/";
@@ -22,6 +25,9 @@ public class Gravatar {
     /** Size Gravatar serves when no size is requested. */
     public static final int DEFAULT_SIZE = 80;
 
+    /** Largest size Gravatar serves. */
+    public static final int MAX_SIZE = 2048;
+
     /**
      * What Gravatar returns when there is no image for an email address.
      */
@@ -31,14 +37,14 @@ public class Gravatar {
         /** A simple, cartoon-style silhouetted outline of a person. */
         MYSTERY_MAN("mm");
 
-        private final String key;
+        private final String code;
 
-        DefaultImage(String key) {
-            this.key = key;
+        DefaultImage(String code) {
+            this.code = code;
         }
 
         public String getKey() {
-            return key;
+            return code;
         }
     }
 
@@ -54,8 +60,8 @@ public class Gravatar {
     }
 
     public Gravatar setSize(int size) {
-        if (size <= 0) {
-            throw new IllegalArgumentException("Only positive sizes are allowed.");
+        if (size < 1 || size > MAX_SIZE) {
+            throw new IllegalArgumentException("Size must be between 1 and " + MAX_SIZE + ".");
         }
         this.size = size;
         return this;
