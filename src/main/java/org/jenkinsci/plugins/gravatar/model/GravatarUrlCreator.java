@@ -4,7 +4,6 @@ import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.google.common.annotations.VisibleForTesting;
-import de.bripkens.gravatar.Gravatar;
 import org.jenkinsci.plugins.gravatar.factory.GravatarFactory;
 
 public class GravatarUrlCreator {
