@@ -20,4 +20,11 @@ public enum GravatarImageResolutionCacheInstance implements GravatarImageResolut
     public boolean hasGravatarCreator(User user) {
         return cache.hasGravatarCreator(user);
     }
+
+    /**
+     * Forgets all users, so they are looked up again.
+     */
+    public void invalidateAll() {
+        cache.invalidateAll();
+    }
 }

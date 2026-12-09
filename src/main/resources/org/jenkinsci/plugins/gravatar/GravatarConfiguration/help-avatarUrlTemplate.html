@@ -1,0 +1,25 @@
+<div>
+  <p>
+    Leave empty to show images from <a href="https://gravatar.com/">Gravatar</a>.
+  </p>
+  <p>
+    To show images from another server, enter the URL of a user's image with these placeholders:
+  </p>
+  <dl>
+    <dt><code>{email}</code></dt>
+    <dd>the email address of the user</dd>
+    <dt><code>{md5}</code></dt>
+    <dd>the MD5 hash of the trimmed, lower-case email address, as Gravatar uses it</dd>
+    <dt><code>{userid}</code></dt>
+    <dd>the Jenkins user ID</dd>
+    <dt><code>{size}</code></dt>
+    <dd>the image size in pixels</dd>
+  </dl>
+  <p>
+    For example: <code>https://avatars.example.com/avatar/{md5}?s={size}</code>
+  </p>
+  <p>
+    Only users with an email address get an image. The plugin checks that the image exists with a
+    <code>HEAD</code> request; if the server does not answer with 200 or 304, Jenkins shows its default image for that user.
+  </p>
+</div>

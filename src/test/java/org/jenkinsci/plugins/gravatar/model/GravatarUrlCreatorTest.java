@@ -65,6 +65,28 @@ public class GravatarUrlCreatorTest {
         assertThat(url, containsString("gravatar.com"));
     }
 
+    @Test
+    public void itAsksGravatarForA404WhenVerifying() {
+        doReturn(new GravatarFactory().testGravatar()).when(creator).verifyingGravatar();
+        assertThat(creator().verificationUrl(), containsString("d=404"));
+    }
+
+    @Test
+    public void itUsesTheConfiguredTemplate() {
+        when(user.userId()).thenReturn("erik");
+        var creator = spy(GravatarUrlCreator.of(user));
+        doReturn(AvatarUrlTemplate.parse("https://avatars.example.com/{userid}/{md5}?s={size}"))
+                .when(creator)
+                .template();
+        assertThat(
+                creator.buildUrlForSize(48),
+                is("https://avatars.example.com/erik/" + Gravatar.emailHash("eramfelt@gmail.com") + "?s=48"));
+        assertThat(
+                creator.verificationUrl(),
+                is("https://avatars.example.com/erik/" + Gravatar.emailHash("eramfelt@gmail.com") + "?s="
+                        + Gravatar.DEFAULT_SIZE));
+    }
+
     private GravatarUrlCreator creator() {
         return this.creator;
     }
