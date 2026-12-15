@@ -54,8 +54,17 @@ public class GravatarImageURLVerifier {
      */
     public boolean verify(String email) {
         checkNotNull(email);
-        String imageURL = gravatar().getUrl(email);
+        return verifyUrl(gravatar().getUrl(email));
+    }
 
+    /**
+     * Verifies that an image exists at a URL, that is, a HEAD request for it is answered with 200 or 304.
+     *
+     * @param imageURL the image URL
+     * @return true, if the image exists; false, otherwise.
+     */
+    public boolean verifyUrl(String imageURL) {
+        checkNotNull(imageURL);
         boolean gravatarExistsForEmail = false;
         try {
             URI url = new URI(imageURL);
@@ -73,7 +82,7 @@ public class GravatarImageURLVerifier {
             int gravatarResponseCode = resp.statusCode();
             gravatarExistsForEmail = responseCodeIsOK(gravatarResponseCode);
 
-            LOG.finer("Resolved gravatar for " + email + ". Found: " + gravatarExistsForEmail);
+            LOG.finer("Resolved avatar " + imageURL + ". Found: " + gravatarExistsForEmail);
         } catch (URISyntaxException e) {
             LOG.warning("Gravatar URL is malformed, " + imageURL);
         } catch (IOException | InterruptedException e) {
