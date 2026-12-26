@@ -38,7 +38,7 @@ public class GravatarUser {
         return User.getById(userId(), false);
     }
 
-    private String userId() {
+    String userId() {
         return this.userId;
     }
 

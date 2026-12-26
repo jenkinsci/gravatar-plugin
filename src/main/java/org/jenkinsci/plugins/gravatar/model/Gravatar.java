@@ -84,7 +84,7 @@ public class Gravatar {
         }
 
         StringBuilder url = new StringBuilder(https ? HTTPS_URL : HTTP_URL)
-                .append(md5Hex(email.trim().toLowerCase(Locale.ROOT)))
+                .append(emailHash(email))
                 .append(FILE_TYPE_EXTENSION);
 
         char separator = '?';
@@ -96,6 +96,13 @@ public class Gravatar {
             url.append(separator).append("d=").append(defaultImage.getKey());
         }
         return url.toString();
+    }
+
+    /**
+     * Returns the hash Gravatar uses for an email address: the MD5 of the trimmed, lower-case address.
+     */
+    static String emailHash(String email) {
+        return md5Hex(email.trim().toLowerCase(Locale.ROOT));
     }
 
     private static String md5Hex(String value) {

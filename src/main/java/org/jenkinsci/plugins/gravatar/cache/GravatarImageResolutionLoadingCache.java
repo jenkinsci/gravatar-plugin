@@ -56,6 +56,10 @@ public class GravatarImageResolutionLoadingCache {
         }
     }
 
+    void invalidateAll() {
+        cache.invalidateAll();
+    }
+
     boolean isKnown(GravatarUser user) {
         return cache.asMap().containsKey(user);
     }

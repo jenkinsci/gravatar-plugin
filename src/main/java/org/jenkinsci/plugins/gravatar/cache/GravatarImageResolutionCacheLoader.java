@@ -46,19 +46,16 @@ class GravatarImageResolutionCacheLoader extends CacheLoader<GravatarUser, Optio
             LOG.finer("Cannot check for gravatar for user " + gravatarUser + " since no e-mail address is known");
             return creator();
         }
-        if (verifier().verify(gravatarUser.emailAddress().get())) {
+        var creator = GravatarUrlCreator.of(gravatarUser);
+        if (verifier().verifyUrl(creator.verificationUrl())) {
             LOG.fine("Verified gravatar for " + gravatarUser);
-            return creatorFor(gravatarUser);
+            return Optional.of(creator);
         }
         return creator();
     }
 
     private Optional<GravatarUrlCreator> creator() {
         return Optional.absent();
-    }
-
-    private Optional<GravatarUrlCreator> creatorFor(GravatarUser user) {
-        return Optional.of(GravatarUrlCreator.of(user));
     }
 
     private GravatarImageURLVerifier verifier() {
